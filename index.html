@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>КИБЕРЖИЗНЬ v7.5 — абордаж, обмен схемами, хранилище</title>
+<title>КИБЕРЖИЗНЬ v7.6 — трофеи, экспресс-таран, обмен схемами</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%D0%9A%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,9 +90,11 @@ body:not([data-state="play"]):not([data-state="paused"]):not([data-state="dying"
 .spc .nm{font-size:5px;color:var(--dim);margin-top:2px;text-align:center;max-width:42px;overflow:hidden}
 .spc .num{position:absolute;right:2px;bottom:1px;font-size:8px;color:var(--cyan);text-shadow:0 0 6px rgba(0,240,255,.8)}
 .spc .cov{position:absolute;left:0;right:0;bottom:0;background:rgba(3,5,14,.78);pointer-events:none}
-.spc.off{opacity:.55}
-.spc.tog{border-color:var(--blue);box-shadow:0 0 10px rgba(61,123,255,.7)}
+.spc.off{opacity:.5}
+.spc.tog{border-color:var(--amber);box-shadow:0 0 10px rgba(255,179,0,.6)}
 .spc.empty{cursor:default;opacity:.4}
+.spc.world{cursor:default;opacity:.42;border-style:dashed}
+.spc.world .num{font-size:5px;color:var(--dim);text-shadow:none}
 .obj{padding:7px 12px}
 .obj .ot{font-size:7px;color:var(--dim);letter-spacing:1px;margin-bottom:4px;line-height:1.7}
 .obj .ot b{color:var(--amber);font-weight:normal;text-shadow:0 0 8px rgba(255,179,0,.6)}
@@ -119,6 +121,7 @@ body:not([data-state="play"]):not([data-state="paused"]):not([data-state="dying"
   clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 #prompt.tunnel{color:var(--violet);border-color:var(--violet);animation-name:ppv}
 #prompt.push{color:var(--green);border-color:var(--green);animation:none;box-shadow:0 0 22px rgba(57,255,107,.5)}
+#prompt.fast{color:var(--amber);border-color:var(--amber);animation:none;box-shadow:0 0 24px rgba(255,179,0,.6)}
 @keyframes pp{50%{box-shadow:0 0 22px rgba(255,179,0,.65)}}
 @keyframes ppv{50%{box-shadow:0 0 22px rgba(157,77,255,.7)}}
 body:not([data-state="play"]) #prompt{display:none}
@@ -205,9 +208,10 @@ body[data-state="loading"] .zxstripes{display:block}
 #bCanvasWrap{flex:1;position:relative;min-height:0}
 #bCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 .bfoot{border-top:1px solid var(--line);padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-#bSpecs{display:flex;gap:4px}
+#bSpecs{display:flex;gap:4px;align-items:center}
 #bSpecs .spc{width:38px;height:38px}
 #bSpecs .spc .nm{display:none}
+#bSpecs .hint{font-family:var(--px);font-size:5px;color:var(--dim);line-height:1.9;max-width:120px}
 .charges{font-family:var(--px)}
 .charges .cl{font-size:6px;color:var(--dim);margin-bottom:6px;letter-spacing:1px}
 .charges .cp{display:flex;gap:4px;flex-wrap:wrap;max-width:300px}
@@ -219,6 +223,7 @@ body[data-state="loading"] .zxstripes{display:block}
 #bBanner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(3,4,12,.84);z-index:2}
 #bBanner .bt1{font-size:42px;letter-spacing:2px}
 #bBanner .bt2{font-family:var(--px);font-size:10px;color:var(--dim);line-height:2;text-align:center}
+#bBanner .bt3{font-family:var(--px);font-size:7px;color:var(--amber);letter-spacing:1px;animation:pp 1s ease-in-out infinite;padding:8px 14px;border:1px solid rgba(255,179,0,.4)}
 #bBanner.win .bt1{color:var(--cyan);text-shadow:0 0 30px rgba(0,240,255,.7)}
 #bBanner.lose .bt1{color:var(--red);text-shadow:0 0 30px rgba(255,70,85,.7)}
 #bBanner.draw .bt1{color:var(--amber);text-shadow:0 0 30px rgba(255,179,0,.7)}
@@ -275,7 +280,6 @@ body[data-state="loading"] .zxstripes{display:block}
 .xside.r{text-align:right}
 .xside.r .xn{color:var(--green)}
 .xsub{font-size:6px;color:var(--dim)}
-.xmid{font-family:var(--px);font-size:6px;color:var(--amber);text-align:center;margin-bottom:4px}
 .xspecbox{background:#0a0e22;border:1px solid var(--line);padding:9px 12px}
 .xspecbox .h{font-family:var(--px);font-size:7px;margin-bottom:7px}
 .xchips{display:flex;gap:5px;flex-wrap:wrap}
@@ -317,7 +321,7 @@ body[data-state="loading"] .zxstripes{display:block}
   <div id="dmgV"></div><div id="chargeV"></div><div id="dangerV"></div><div id="mindV"></div><div id="travelV"></div>
 
   <div id="ui">
-    <div id="buildTag">КИБЕРЖИЗНЬ <b>v7.5</b> · BUILD <b>2026.12.14-F6B8</b> · UI×2</div>
+    <div id="buildTag">КИБЕРЖИЗНЬ <b>v7.6</b> · BUILD <b>2026.12.14-G7C4</b> · UI×2</div>
 
     <div id="hud">
       <div class="hud-tl">
@@ -359,8 +363,8 @@ body[data-state="loading"] .zxstripes{display:block}
     <div class="screen" id="scrBoot">
       <div class="card" id="bootCard">
         <div class="gtitle">КИБЕРЖИЗНЬ</div>
-        <div class="gsub">32 ГОРОДА · АБОРДАЖ ТОЛЧКОМ · <b>ОБМЕН СХЕМАМИ</b></div>
-        <div class="flavor"><span>РАВНЫЙ СЧЁТ = НИЧЬЯ</span><span class="v">REG 20с</span><span class="a">ТОК 10с</span><span>12 СПЕЦСИСТЕМ</span><span class="v">ХРАНИЛИЩЕ</span></div>
+        <div class="gsub">32 ГОРОДА · АБОРДАЖ ТОЛЧКОМ · <b>ТРОФЕИ И ОБМЕН</b></div>
+        <div class="flavor"><span class="a">ЭКСПРЕСС = ТАРАН 1с</span><span class="v">REG 20с</span><span>ТОК 10с</span><span>12 СПЕЦСИСТЕМ</span><span class="v">ХРАНИЛИЩЕ</span></div>
 
         <div class="sect-label">РЕЖИМ</div>
         <div class="cards2" id="modeCards">
@@ -390,7 +394,7 @@ body[data-state="loading"] .zxstripes{display:block}
         </div>
 
         <div class="keysrow">
-          <span><span class="k">1–9</span>спецсистемы</span><span><span class="k">ЛКМ</span>ехать/таран</span>
+          <span><span class="k">1</span>ЭКСПРЕСС-ТАРАН</span><span><span class="k">ЛКМ</span>ехать/таран</span>
           <span><span class="k">ПКМ</span>огонь</span><span><span class="k">X</span>обмен в коопе</span>
         </div>
         <div class="btnrow"><button class="btn primary" id="btnStart">ЗАПУСК СИСТЕМЫ</button><button class="btn ghost" id="btnHelpBoot">СПРАВКА</button></div>
@@ -412,12 +416,12 @@ body[data-state="loading"] .zxstripes{display:block}
 
     <div class="screen" id="scrHelp" hidden style="z-index:16"><div class="card" style="max-width:840px">
       <div class="h2" style="color:var(--amber);font-size:26px">БОРТОВОЙ СПРАВОЧНИК</div><div style="height:14px"></div>
-      <div class="helpsec"><h4>АБОРДАЖ</h4>Упритесь в робота и держите направление <span class="a">3 с</span> (или кликните по врагу). С <span class="a">АБОРДАЖ-ЭКСПРЕСС</span> — за 1 с. <span class="g">Равное число захваченных схем — ничья: никто не проигрывает, корпус и сознание не страдают.</span> Проигрыш <span class="r">сжигает Схему сознания</span>; при нуле сознания робот гибнет.</div>
-      <div class="helpsec"><h4>СХЕМА ВЗЛОМА</h4>Ток на линии держится <span class="a">10 с</span>, но <span class="c">захваченная схема сохраняет активацию до конца раунда</span>. <span class="c">REG</span> после захвата питает свою выходную линию <span class="c">20 с</span>, <span class="v">MUX</span> — 10 с. <span class="a">TMR</span> срабатывает через 5 с, <span class="a">DLY</span> — через 1.2 с. Чужой ток перебивается <span class="r">двумя кликами</span>. Одновременная активация обеими сторонами достаётся вам.</div>
-      <div class="helpsec"><h4>ТРОФЕИ И ХРАНИЛИЩЕ</h4>После победы вы выбираете <span class="g">уцелевшие схемы противника</span> и заменяете ими свои. Шанс уцелеть растёт с долей захваченных вами схем и падает с уровнем модуля. Спецсистема <span class="v">M ХРАНИЛИЩЕ</span> держит одну схему: трофей можно отложить в хранилище, а позже установить, поменяв местами с текущей.</div>
-      <div class="helpsec"><h4>КООПЕРАТИВ</h4>Игрок 1 — WASD+F+мышь, игрок 2 — стрелки+Right Shift. Клавиша <span class="g">X</span> или зелёная кнопка сверху открывает <span class="g">обмен схемами</span>: подсистемы меняются местами, спецсистемы и содержимое хранилища передаются напарнику. Если напарник рядом при абордаже — заряды ЛОГИКИ объединяются.</div>
-      <div class="helpsec"><h4>СПЕЦСИСТЕМЫ 1–9</h4><span class="a">X АБОРДАЖ-ЭКСПРЕСС</span> (стартовая) · <span class="c">P ПРОЛОНГАЦИЯ</span> (+2 с) · <span class="v">M ХРАНИЛИЩЕ</span> · F ПОЛЁТ · Z ЗАРЯДКА · H РЕГЕНЕРАЦИЯ · S ЭНЕРГОЩИТ · K МАСКИРОВКА · E ЭМИ · B УСКОРИТЕЛЬ · T БЛИНК · V ВАМПИР.</div>
-      <div class="helpsec"><h4>ТУННЕЛИ</h4>Из плашки города исходят все его туннели; туннель — узел, соединяющий 2 и более города. Кликните город на карте или его имя в списке туннелей.</div>
+      <div class="helpsec"><h4>ТАРАН И АБОРДАЖ</h4>Упритесь в робота и держите направление <span class="a">3 с</span> (или кликните по врагу). Спецсистема <span class="a">X АБОРДАЖ-ЭКСПРЕСС</span> включается клавишей <span class="a">1</span> и на <span class="a">20 с</span> сокращает толчок до <span class="a">1 с</span> — она работает <span class="r">только в городе, при таране</span>, а не во время взлома схемы.</div>
+      <div class="helpsec"><h4>СХЕМА ВЗЛОМА</h4>Ток на линии держится <span class="a">10 с</span>, но захваченная схема сохраняет активацию до конца раунда. <span class="c">REG</span> питает свой выход <span class="c">20 с</span>, <span class="v">MUX</span> — 10 с, <span class="a">TMR</span> срабатывает через 5 с, <span class="a">DLY</span> — через 1.2 с. Чужой ток перебивается двумя кликами. Во время взлома из спецсистем работает только <span class="c">P ПРОЛОНГАЦИЯ</span> (+2 с).</div>
+      <div class="helpsec"><h4>ИТОГ АБОРДАЖА</h4><span class="g">Больше схем — победа:</span> сразу открывается окно трофеев, где вы выбираете уцелевшие модули противника и заменяете ими свои. <span class="a">Равный счёт — ничья</span>, никто не повреждён. <span class="r">Меньше схем — ожог Схемы сознания</span>; при нуле сознания робот гибнет.</div>
+      <div class="helpsec"><h4>ТРОФЕИ И ХРАНИЛИЩЕ</h4>Шанс уцелеть растёт с долей захваченных вами схем и падает с уровнем модуля. Спецсистема <span class="v">M ХРАНИЛИЩЕ</span> держит одну схему: трофей можно отложить, а позже установить, поменяв местами с текущей.</div>
+      <div class="helpsec"><h4>КООПЕРАТИВ</h4>Игрок 1 — WASD+F+мышь, игрок 2 — стрелки+Right Shift. Клавиша <span class="g">X</span> открывает обмен: подсистемы меняются местами, спецсистемы и хранилища передаются напарнику. Напарник рядом при абордаже объединяет заряды ЛОГИКИ.</div>
+      <div class="helpsec"><h4>СПЕЦСИСТЕМЫ 1–9</h4><span class="a">X ЭКСПРЕСС-ТАРАН</span> · <span class="c">P ПРОЛОНГАЦИЯ</span> · <span class="v">M ХРАНИЛИЩЕ</span> · F ПОЛЁТ · Z ЗАРЯДКА · H РЕГЕНЕРАЦИЯ · S ЭНЕРГОЩИТ · K МАСКИРОВКА · E ЭМИ · B УСКОРИТЕЛЬ · T БЛИНК · V ВАМПИР.</div>
       <div class="btnrow"><button class="btn primary" id="btnHelpClose">ПОНЯТНО</button></div>
     </div></div>
 
@@ -451,11 +455,13 @@ body[data-state="loading"] .zxstripes{display:block}
         <div class="bmid"><div class="bt">АБОРДАЖ // ВЗЛОМ</div><div id="bTimer">40</div><div class="br">РАВНЫЙ СЧЁТ = НИЧЬЯ · ТОК 10с · REG 20с · ПЕРЕХВАТ = 2 КЛИКА</div></div>
         <div class="bside foe"><div class="bn" id="bFoeName">ГРЮ-7</div><div class="bs" id="bFoeScore">0</div><div class="bl" id="bFoeLogic">ЛОГИКА</div></div>
       </div>
-      <div id="bCanvasWrap"><canvas id="bCanvas"></canvas><div id="bBanner" hidden><div class="bt1"></div><div class="bt2"></div></div></div>
+      <div id="bCanvasWrap"><canvas id="bCanvas"></canvas>
+        <div id="bBanner" hidden><div class="bt1"></div><div class="bt2"></div><div class="bt3"></div></div>
+      </div>
       <div class="bfoot">
         <div class="charges you"><div class="cl">ВАШИ ЗАРЯДЫ</div><div class="cp" id="bYouPips"></div></div>
         <div id="bSpecs"></div>
-        <div class="blegend"><b>REG</b> выход 20с · <b>MUX</b> 10с · <b>TMR</b> 5с · <b>DLY</b> 1.2с · <b>&amp;</b> 2 входа · <b>1</b> один вход · <b>!</b> чужой ток<br>клавиши <b>1–9</b> — спецсистемы прямо в бою</div>
+        <div class="blegend"><b>REG</b> выход 20с · <b>MUX</b> 10с · <b>TMR</b> 5с · <b>DLY</b> 1.2с · <b>&amp;</b> 2 входа · <b>1</b> один вход · <b>!</b> чужой ток<br>во взломе работает только <b>P ПРОЛОНГАЦИЯ</b></div>
         <div class="charges foe"><div class="cl" style="text-align:right">ЗАРЯДЫ ВРАГА</div><div class="cp" id="bFoePips"></div></div>
         <button class="btn danger" id="btnAbort" style="font-size:7px;padding:10px 14px">СДАТЬСЯ</button>
       </div>
@@ -474,12 +480,12 @@ body[data-state="loading"] .zxstripes{display:block}
     </div></div>
 
     <div class="screen" id="scrLoot" hidden><div class="card" style="max-width:840px">
-      <div class="h2" style="color:var(--green);font-size:26px">АБОРДАЖ УСПЕШЕН</div>
-      <div class="h2sub" id="lootSub">корпус вскрыт</div>
+      <div class="h2" style="color:var(--green);font-size:26px">ТРОФЕИ · КОРПУС ВСКРЫТ</div>
+      <div class="h2sub" id="lootSub">выбирайте уцелевшие схемы</div>
       <div class="lootinfo" id="lootInfo"></div>
       <div id="lootRows"></div>
       <div class="helpsec d" style="margin-top:10px">Схема сознания не заменяется. Спецсистемы добавляются в панель 1–9 (до 9).</div>
-      <div class="btnrow"><button class="btn primary" id="btnLootDone">ЗАВЕРШИТЬ</button></div>
+      <div class="btnrow"><button class="btn primary" id="btnLootDone">ЗАВЕРШИТЬ ОСМОТР</button></div>
     </div></div>
 
     <div class="screen" id="scrTrade" hidden><div class="card" style="max-width:880px">
@@ -547,19 +553,20 @@ var SUB_ICON={
   spec:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.2L21 9.3l-4.6 4.3 1.2 6.4L12 16.9 6.4 20l1.2-6.4L3 9.3l6.4-1.1z"/></svg>',
   store:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M9 6V4h6v2"/></svg>'
 };
+/* board:true — спецсистема работает во время взлома; остальные только в городе */
 var SPECS={
-  express:{ru:'АБОРДАЖ-ЭКСПРЕСС',icon:'X',color:C.amber,desc:'захват за 1с, 8с',cd:20,dur:8},
-  extend:{ru:'ПРОЛОНГАЦИЯ',icon:'P',color:C.cyan,desc:'+2с ко всем активациям',cd:18,dur:15},
-  storage:{ru:'ХРАНИЛИЩЕ СХЕМЫ',icon:'M',color:C.violet,desc:'хранит одну схему',cd:1,dur:0},
-  fly:{ru:'ПОЛЁТ',icon:'F',color:C.cyan,desc:'6с парить',cd:15,dur:6},
-  fast:{ru:'ЗАРЯДКА',icon:'Z',color:C.green,desc:'+40 энергии',cd:12,dur:0},
-  regen:{ru:'РЕГЕНЕРАЦИЯ',icon:'H',color:C.green,desc:'ремонт 5с',cd:15,dur:5},
-  eshield:{ru:'ЭНЕРГОЩИТ',icon:'S',color:C.blue,desc:'защита за энергию',cd:1,dur:0,toggle:true},
-  cloak:{ru:'МАСКИРОВКА',icon:'K',color:C.violet,desc:'невидимость 4с',cd:12,dur:4},
-  emp:{ru:'ЭМИ',icon:'E',color:C.amber,desc:'оглушить соседей',cd:15,dur:0},
-  boost:{ru:'УСКОРИТЕЛЬ',icon:'B',color:C.orange,desc:'рывок 3с',cd:8,dur:3},
-  blink:{ru:'БЛИНК',icon:'T',color:C.magenta,desc:'телепорт',cd:10,dur:0},
-  siphon:{ru:'ВАМПИР',icon:'V',color:C.red,desc:'лечит за урон 5с',cd:15,dur:5}
+  express:{ru:'АБОРДАЖ-ЭКСПРЕСС',icon:'X',color:C.amber,desc:'таран 1с вместо 3с · 20с',cd:15,dur:20,board:false},
+  extend:{ru:'ПРОЛОНГАЦИЯ',icon:'P',color:C.cyan,desc:'+2с ко всем активациям',cd:18,dur:15,board:true},
+  storage:{ru:'ХРАНИЛИЩЕ СХЕМЫ',icon:'M',color:C.violet,desc:'хранит одну схему',cd:1,dur:0,board:false},
+  fly:{ru:'ПОЛЁТ',icon:'F',color:C.cyan,desc:'6с парить',cd:15,dur:6,board:false},
+  fast:{ru:'ЗАРЯДКА',icon:'Z',color:C.green,desc:'+40 энергии',cd:12,dur:0,board:false},
+  regen:{ru:'РЕГЕНЕРАЦИЯ',icon:'H',color:C.green,desc:'ремонт 5с',cd:15,dur:5,board:false},
+  eshield:{ru:'ЭНЕРГОЩИТ',icon:'S',color:C.blue,desc:'защита за энергию',cd:1,dur:0,toggle:true,board:false},
+  cloak:{ru:'МАСКИРОВКА',icon:'K',color:C.violet,desc:'невидимость 4с',cd:12,dur:4,board:false},
+  emp:{ru:'ЭМИ',icon:'E',color:C.amber,desc:'оглушить соседей',cd:15,dur:0,board:false},
+  boost:{ru:'УСКОРИТЕЛЬ',icon:'B',color:C.orange,desc:'рывок 3с',cd:8,dur:3,board:false},
+  blink:{ru:'БЛИНК',icon:'T',color:C.magenta,desc:'телепорт',cd:10,dur:0,board:false},
+  siphon:{ru:'ВАМПИР',icon:'V',color:C.red,desc:'лечит за урон 5с',cd:15,dur:5,board:false}
 };
 var SPEC_KEYS=Object.keys(SPECS);
 var DIFFS={
@@ -567,7 +574,7 @@ var DIFFS={
   normal:{count:6,cdMul:1.4,jitter:.55,engage:8,aiDmg:.9,bossMul:1,boardTime:3.0},
   hard:{count:8,cdMul:1.1,jitter:.28,engage:9.5,aiDmg:1.1,bossMul:1.25,boardTime:2.4}
 };
-var PUSH_RANGE=1.55,PUSH_TIME=3.0,REPAIR_FULL=60,MIND_BURN=34;
+var PUSH_RANGE=1.55,PUSH_TIME=3.0,PUSH_FAST=1.0,REPAIR_FULL=60,MIND_BURN=34;
 var CITY_NAMES=['ОКРАИНА-0','СВАЛКА-1','БУФЕР-2','ПЕСОЧНИЦА-3','ПОЛИГОН-4','СТАРТ-УЗЕЛ-5','СКЛАД-6','ПАЯЛЬНЯ-7','КОНВЕЙЕР-8','ШИНА-9','РЕМБЛОК-10','ЛИТЕЙНЫЙ-11','УЗЕЛ-12','КОММУТАТОР-13','АРХИВ-14','ДЕПО-15','ЯДРО-СЕВ-16','РЕГИСТР-17','ФАБРИКА-18','ТЕРМИНАЛ-19','СИНТЕЗ-20','КОДЕКС-21','ДОМЕН-22','ОБЕЛИСК-23','ЦИТАДЕЛЬ-24','НЕКСУС-25','БАСТИОН-26','АПОГЕЙ-27','ЗЕНИТ-28','КОРОНА-29','СФЕРА-30','ПРАЙМ-0'];
 var TIER_TECH=[[8,9],[7,8],[6,7],[5,6],[4,5],[3,4],[2,3],[0,1]];
 function tierOf(i){return Math.floor(i/4);}
@@ -592,8 +599,8 @@ function cleanName(v,def){
   v=String(v||'').replace(/[^0-9A-Za-zА-Яа-яЁё_\- ]/g,'').replace(/\s+/g,' ').trim().slice(0,14);
   return v?v.toUpperCase():(def||'КЛЕПТО');}
 var settings={diff:'normal',wpn:'laser',mute:false,crt:true,mode:'solo',name:'КЛЕПТО',name2:'АРГО-7'};
-try{var sv=localStorage.getItem('cyberlife2077v75');if(sv)settings=Object.assign(settings,JSON.parse(sv));}catch(e){}
-function saveSettings(){try{localStorage.setItem('cyberlife2077v75',JSON.stringify(settings));}catch(e){}}
+try{var sv=localStorage.getItem('cyberlife2077v76');if(sv)settings=Object.assign(settings,JSON.parse(sv));}catch(e){}
+function saveSettings(){try{localStorage.setItem('cyberlife2077v76',JSON.stringify(settings));}catch(e){}}
 
 var S={state:'boot',time:0,score:0,dispScore:0,city:0,visited:{0:1},visitedCount:1,bossDefeated:false,
   loadT:0,dieT:0,travelT:0,pendingCity:0,respawnT:6,shake:0,dmgFlash:0,danger:0,zoom:1.15,zoomT:1.15,
@@ -635,6 +642,7 @@ win:function(){var a=this;[523,659,784,1047].forEach(function(f,i){setTimeout(fu
 lose:function(){var a=this;[392,330,262,196].forEach(function(f,i){setTimeout(function(){a.tone(f,.24,'sawtooth',.1);},i*160);});},
 coin:function(){var a=this;this.tone(1320,.06,'square',.09);setTimeout(function(){a.tone(1760,.1,'square',.09);},70);},
 swap:function(){var a=this;this.tone(520,.07,'triangle',.09);setTimeout(function(){a.tone(780,.09,'triangle',.09);},70);},
+open:function(){var a=this;[392,523,659].forEach(function(f,i){setTimeout(function(){a.tone(f,.13,'triangle',.1);},i*90);});},
 warn:function(){var a=this;this.tone(520,.12,'square',.12);setTimeout(function(){a.tone(392,.14,'square',.12);},170);},
 charge:function(){this.tone(520,.06,'triangle',.06);},
 teleport:function(){this.tone(200,.3,'sawtooth',.07,1200);},grapple:function(p){this.tone(240+p*420,.05,'square',.06);},
@@ -868,6 +876,7 @@ function weaponOf(r){return WEAPONS[r.subs.weapon.type];}
 function techOf(r){var a=0;SUBS.forEach(function(k){a+=r.subs[k].lvl;});a/=5;return clamp(Math.round(9-a*1.8),0,9);}
 function isFlying(r){return r.specT&&r.specT.fly>0;}
 function hasSpec(r,k){return !!r&&r.specs.indexOf(k)>=0;}
+function pushTimeOf(r){return (r.specT&&r.specT.express>0)?PUSH_FAST:PUSH_TIME;}
 function speedOf(r){
   var s=(2.1+.6*r.subs.chassis.lvl)*(.35+.65*r.subs.chassis.integ/100);
   if(!r.isPlayer)s*=(.45+.08*tierOf(S.city));
@@ -1082,11 +1091,24 @@ function useSpec(r,key){
   if(!r||r.dead||r.specs.indexOf(key)<0)return false;
   if((r.specCd[key]||0)>0)return false;
   var def=SPECS[key];
+  /* во время взлома работают только «боевые» спецсистемы схемы */
+  if(S.state==='boarding'&&!def.board){
+    if(r.isPlayer){
+      if(key==='express')toast('ЭКСПРЕСС УСКОРЯЕТ ТАРАН В ГОРОДЕ · ВО ВЗЛОМЕ НЕ ДЕЙСТВУЕТ');
+      else toast(def.ru+' РАБОТАЕТ ТОЛЬКО В ГОРОДЕ');
+      AU.tone(180,.08,'square',.07);}
+    return false;}
   if(key==='storage'){
     if(!r.isPlayer)return false;
     if(S.state!=='play'){toast('ХРАНИЛИЩЕ ДОСТУПНО ВНЕ АБОРДАЖА');return false;}
     r.specCd[key]=.6;AU.spec();openStorage(r);return true;}
-  if(key==='fly')r.specT.fly=def.dur;
+  if(key==='express'){
+    r.specT.express=def.dur;
+    if(r.isPlayer){
+      toast('ЭКСПРЕСС-ЗАХВАТ: ТОЛКАЙТЕ 1 с · '+def.dur+' с');
+      addFloater(r.grp.position.x,r.grp.position.y+2.2,r.grp.position.z,'ТАРАН 1с',C.amber,11);
+      burst(r.grp.position.x,r.grp.position.y+.9,r.grp.position.z,C.amber,16,4,7);}}
+  else if(key==='fly')r.specT.fly=def.dur;
   else if(key==='fast')r.energy=Math.min(maxEnergy(r),r.energy+40);
   else if(key==='regen')r.specT.regen=def.dur;
   else if(key==='eshield')r.specToggle.eshield=!r.specToggle.eshield;
@@ -1095,12 +1117,11 @@ function useSpec(r,key){
   else if(key==='boost')r.specT.boost=def.dur;
   else if(key==='blink')doBlink(r);
   else if(key==='siphon')r.specT.siphon=def.dur;
-  else if(key==='express')r.specT.express=def.dur;
   else if(key==='extend'){r.specT.extend=def.dur;if(S.state==='boarding'&&BOARD.active)BOARD.prolong(r);}
   else return false;
   r.specCd[key]=key==='eshield'?.4:def.cd;
   AU.spec();
-  if(r.isPlayer)toast(def.ru+(key==='eshield'?(r.specToggle.eshield?' ВКЛ':' ВЫКЛ'):''));
+  if(r.isPlayer&&key!=='express')toast(def.ru+(key==='eshield'?(r.specToggle.eshield?' ВКЛ':' ВЫКЛ'):''));
   return true;}
 function autoSpec(r){
   if(r.isPlayer&&r.pIndex===0)return;
@@ -1118,7 +1139,7 @@ function autoSpec(r){
     if(key==='fly'&&r.stuckT>.8){useSpec(r,key);return;}
     if(key==='blink'&&r.state==='combat'&&Math.random()<.02){useSpec(r,key);return;}
     if(key==='siphon'&&r.state==='combat'&&hf<.8){useSpec(r,key);return;}
-    if(key==='express'&&r.target&&r.target.isPlayer&&dist2(r.grp.position.x,r.grp.position.z,r.target.grp.position.x,r.target.grp.position.z)<2){useSpec(r,key);return;}}}
+    if(key==='express'&&r.target&&r.target.isPlayer&&dist2(r.grp.position.x,r.grp.position.z,r.target.grp.position.x,r.target.grp.position.z)<3.2){useSpec(r,key);return;}}}
 function specTick(r,dt){
   if(!r.specT)return;
   var k;
@@ -1127,6 +1148,8 @@ function specTick(r,dt){
   r.cloakOn=r.specT.cloak>0;
   if(r.cloakOn){r.body.visible=false;r.glow.material.opacity=.06;}
   else if(!r.dead){r.body.visible=true;r.glow.material.opacity=.2+.08*Math.sin(S.time*3+r.id);}
+  if(r.specT.express>0&&Math.random()<dt*8)
+    spawnP(r.grp.position.x+rand(-.4,.4),r.grp.position.y+.5,r.grp.position.z+rand(-.4,.4),0,rand(.4,1.2),0,.4,4,C.amber,0,.96);
   if(r.specT.fly>0&&Math.random()<dt*10)spawnP(r.grp.position.x+rand(-.3,.3),r.grp.position.y-.1,r.grp.position.z+rand(-.3,.3),0,-1.4,0,.4,5,C.cyan,0,.96);
   if(r.specT.regen>0){r.hull=Math.min(maxHull(r),r.hull+6*dt);
     if(Math.random()<dt*6)spawnP(r.grp.position.x+rand(-.4,.4),r.grp.position.y+.4,r.grp.position.z+rand(-.4,.4),0,1.2,0,.6,5,C.green,0,.99);}
@@ -1164,7 +1187,7 @@ function spawnEnemy(cityIdx){var tier=tierOf(cityIdx),cls=pickClass(tier),tt=TIE
   var cc=freeSpawnCell(10);
   var r=spawnRobot(cc[0],cc[1],subs,choice(FOE_COLORS),false,choice(NAMES)+'-'+randi(2,98),cls,false,-1);
   if(spec)addSpec(r,spec);
-  if(spec==='storage'&&Math.random()<.5){var k=choice(SUBS);r.storage={key:k,lvl:randi(1,Math.max(1,tech<5?4:2)),integ:randi(60,100),type:choice(CLASSES[cls].w)};}
+  if(spec==='storage'&&Math.random()<.5){var k=choice(SUBS);r.storage={key:k,lvl:randi(1,4),integ:randi(60,100),type:choice(CLASSES[cls].w)};}
   return r;}
 function spawnBoss(){var subs={};SUBS.forEach(function(k){subs[k]={lvl:5,integ:100};});subs.weapon.type='rocket';
   var b=spawnRobot(1,-7,subs,'#ffcf3f',false,'ПРАЙМ-0','C',true,-1);
@@ -1205,7 +1228,7 @@ function aiBoard(r,dt){
   if(!r.target||r.target.dead||!wantsBoarding(r)){r.contactT=Math.max(0,r.contactT-dt*1.5);return;}
   var p=r.grp.position,tp=r.target.grp.position,td=dist2(p.x,p.z,tp.x,tp.z);
   var need=(r.cls==='C'||r.boss)?DIFFS[settings.diff].boardTime*.85:DIFFS[settings.diff].boardTime;
-  if(r.specT.express>0)need=1;
+  if(r.specT.express>0)need=PUSH_FAST;
   if(td<1.5&&r.boardCd<=0&&r.subs.logic.integ>0&&r.stunT<=0){
     r.contactT+=dt;r.target.grappleT=Math.max(r.target.grappleT,.2);
     if(r.target.isPlayer){
@@ -1282,7 +1305,8 @@ start:function(attacker,defender,helper){
   $('bFoeName').textContent=foe.name;
   $('bYouLogic').textContent='ЛОГИКА '+(this.helper?'СОВМЕСТНАЯ':('ур.'+you.subs.logic.lvl));
   $('bFoeLogic').textContent='ЛОГИКА ур.'+foe.subs.logic.lvl;
-  $('bBanner').hidden=true;$('bYouScore').textContent='0';$('bFoeScore').textContent='0';
+  var bn=$('bBanner');bn.hidden=true;bn.querySelector('.bt3').textContent='';
+  $('bYouScore').textContent='0';$('bFoeScore').textContent='0';
   this.renderPips();this.renderSpecs();
   setState('boarding');
   var self=this;requestAnimationFrame(function(){self.layout();self.compute(0);self.draw();});
@@ -1405,7 +1429,7 @@ canBase:function(wi,s){var w=this.wires[wi];if(this.charges[s]<=0)return false;
   if(near==='L'||near==='R')return false;
   return this.nodes[near].holder===s;},
 activate:function(wi,s){
-  if(this.result)return false;
+  if(this.result!==null)return false;
   if(!this.canBase(wi,s))return false;
   var w=this.wires[wi],eo=this.eff(w);
   if(eo===1-s){
@@ -1434,7 +1458,10 @@ update:function(dt){
   var wrap=$('bCanvasWrap');
   if(this.W<=0||wrap.clientWidth!==this.cw||wrap.clientHeight!==this.ch)this.layout();
   if(!this.nodes.length)return;
-  if(this.result){this.endT-=dt;this.draw();if(this.endT<=0)this.finish();return;}
+  if(this.result!==null){
+    this.endT-=dt;this.draw();
+    if(this.endT<=0)this.finish();
+    return;}
   this.time-=dt;
   this.wires.forEach(function(w){w.flash=Math.max(0,w.flash-dt*3);});
   this.nodes.forEach(function(n){n.pulse=Math.max(0,n.pulse-dt*2.5);});
@@ -1453,25 +1480,30 @@ update:function(dt){
   else if(this.charges[0]<=0&&this.charges[1]<=0&&noActive)this.resolve(false);
   this.draw();},
 resolve:function(forfeit){
+  if(this.result!==null)return;
   var winner;
   if(forfeit)winner=1;
   else if(this.scores[0]===this.scores[1])winner=-1;
   else winner=this.scores[0]>this.scores[1]?0:1;
-  this.result=winner;this.endT=1.9;
+  this.result=winner;this.endT=1.8;
   var b=$('bBanner');b.hidden=false;b.className=winner===0?'win':(winner===-1?'draw':'lose');
   b.querySelector('.bt1').textContent=winner===0?'ВЗЛОМ УСПЕШЕН':(winner===-1?'НИЧЬЯ':'СИСТЕМА ВЗЛОМАНА');
-  var tail=winner===0?' · выбирайте уцелевшие схемы':(winner===-1?' · равный счёт — никто не повреждён':' · ОЖОГ СОЗНАНИЯ');
-  b.querySelector('.bt2').textContent=this.scores[0]+' : '+this.scores[1]+tail;
+  b.querySelector('.bt2').textContent=this.scores[0]+' : '+this.scores[1]+(winner===-1?' · равный счёт — корпуса целы':'');
+  b.querySelector('.bt3').textContent=winner===0?'ВСКРЫВАЕМ КОРПУС · ОКНО ТРОФЕЕВ…':(winner===-1?'ВОЗВРАТ В ГОРОД…':'ОЖОГ СХЕМЫ СОЗНАНИЯ…');
   if(winner===0)AU.win();else if(winner===-1)AU.tone(440,.2,'triangle',.08);else AU.lose();},
 finish:function(){
   this.active=false;
   var you=this.robots[0],foe=this.robots[1];
-  if(this.result===-1){
+  var res=this.result;
+  this.result=null;
+  if(res===-1){
     addLog('Ничья '+this.scores[0]+':'+this.scores[1]+' — корпуса целы','sys');
     toast('НИЧЬЯ — НИКТО НЕ ПРОИГРАЛ');
     you.boardCd=3;foe.boardCd=3;
     setState('play');return;}
-  if(this.result===0){rollSurvival(foe,this.scores[0],this.nodes.length);openLoot(you,foe);return;}
+  if(res===0){
+    rollSurvival(foe,this.scores[0],this.nodes.length);
+    openLoot(you,foe);return;}
   burnMind(you,foe);
   if(this.helper&&!this.helper.dead)burnMind(this.helper,foe);
   if(S.state==='boarding')setState('play');},
@@ -1480,14 +1512,26 @@ renderPips:function(){function mk(el,n,max){el.innerHTML='';for(var i=0;i<max;i+
 renderSpecs:function(){
   var bar=$('bSpecs');bar.innerHTML='';
   var you=this.robots[0];
-  if(!you||!you.isPlayer||!you.specs.length)return;
+  if(!you||!you.isPlayer)return;
+  var any=false;
   you.specs.forEach(function(key,i){
     var def=SPECS[key];
+    if(!def.board)return;
+    any=true;
     var d=document.createElement('div');d.className='spc';d.dataset.key=key;
     d.title=def.ru+' — '+def.desc+' ['+(i+1)+']';
     d.innerHTML='<div class="ic" style="color:'+def.color+'">'+def.icon+'</div><div class="num">'+(i+1)+'</div><div class="cov" style="height:0%"></div>';
     d.addEventListener('click',function(){useSpec(you,key);});
-    bar.appendChild(d);});},
+    bar.appendChild(d);});
+  if(hasSpec(you,'express')){
+    var w=document.createElement('div');w.className='spc world';
+    w.title='АБОРДАЖ-ЭКСПРЕСС ускорляет таран в городе, во взломе не действует';
+    w.innerHTML='<div class="ic" style="color:'+C.amber+'">X</div><div class="num">мир</div>';
+    bar.appendChild(w);}
+  if(!any){
+    var h=document.createElement('div');h.className='hint';
+    h.textContent=hasSpec(you,'express')?'ЭКСПРЕСС — ДЛЯ ТАРАНА В ГОРОДЕ':'НЕТ СПЕЦСИСТЕМ ДЛЯ ВЗЛОМА';
+    bar.appendChild(h);}},
 updateSpecTiles:function(){
   var you=this.robots[0];if(!you)return;
   var items=$('bSpecs').querySelectorAll('.spc');
@@ -1507,11 +1551,11 @@ draw:function(){var g=this.ctx,W=this.W,H=this.H;if(W<=0)return;
   g.strokeStyle='rgba(0,240,255,.05)';g.lineWidth=1;
   var x,y;for(x=0;x<W;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
   for(y=0;y<H;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
-  var t=performance.now()/1000,self=this;
+  var t=performance.now()/1000,self=this,open=this.result===null;
   this.wires.forEach(function(w,i){var p=self.wireXY(w),a=p[0],b=p[1],eo=self.eff(w),can=self.canBase(i,0);
     g.setLineDash([]);g.shadowBlur=0;g.strokeStyle='#252c55';g.lineWidth=6;
     g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
-    if(can&&!self.result){g.strokeStyle='rgba(0,240,255,'+(.12+.08*Math.sin(t*4+i))+')';g.lineWidth=18;
+    if(can&&open){g.strokeStyle='rgba(0,240,255,'+(.12+.08*Math.sin(t*4+i))+')';g.lineWidth=18;
       g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}
     if(eo!==-1){var col=eo===0?C.cyan:C.magenta;
       var life=w.mT>0?w.mT:w.autoT,full=w.mT>0?(self.dur+self.bonus[eo]):(self.regOut+self.bonus[eo]);
@@ -1527,7 +1571,7 @@ draw:function(){var g=this.ctx,W=this.W,H=this.H;if(W<=0)return;
       g.beginPath();g.arc(mjx,mjy,18,0,7);g.stroke();}
     if(w.flash>0){g.globalAlpha=w.flash;g.strokeStyle='#fff';g.lineWidth=12;
       g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.globalAlpha=1;}
-    if(i===self.hover&&!self.result){var ok=self.canBase(i,0);
+    if(i===self.hover&&open){var ok=self.canBase(i,0);
       g.strokeStyle=ok?'rgba(255,255,255,.85)':'rgba(255,70,85,.5)';g.lineWidth=3;g.setLineDash([8,8]);
       g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([]);}});
   this.nodes.forEach(function(n){
@@ -1578,7 +1622,7 @@ draw:function(){var g=this.ctx,W=this.W,H=this.H;if(W<=0)return;
   var youLbl=this.helper?'КОМАНДА':(this.robots[0]?this.robots[0].name:'ВЫ');
   term(this.L,C.cyan,youLbl.slice(0,6),this.charges[0],0);
   term(this.R,C.magenta,(this.robots[1]?this.robots[1].name:'ВРАГ').slice(0,6),this.charges[1],1);
-  if(this.hover>=0&&!this.result&&this.mouse.x>0){
+  if(this.hover>=0&&open&&this.mouse.x>0){
     var can=this.canBase(this.hover,0),w=this.wires[this.hover],eo=this.eff(w);
     var txt;
     if(can)txt=(eo===1)?'ПЕРЕХВАТ: 1-й клик СБЬЁТ':(eo===0?'ОБНОВИТЬ ТОК':'ПОДАТЬ ТОК '+(this.dur+this.bonus[0])+'с');
@@ -1593,11 +1637,11 @@ BOARD.canvas.addEventListener('pointermove',function(e){var r=BOARD.canvas.getBo
   BOARD.mouse.x=(e.clientX-r.left)/UI_SCALE;BOARD.mouse.y=(e.clientY-r.top)/UI_SCALE;
   BOARD.hover=BOARD.hitWire(BOARD.mouse.x,BOARD.mouse.y);
   BOARD.canvas.style.cursor=(BOARD.hover>=0&&BOARD.canBase(BOARD.hover,0))?'pointer':'crosshair';});
-BOARD.canvas.addEventListener('pointerdown',function(e){if(S.state!=='boarding'||BOARD.result)return;
+BOARD.canvas.addEventListener('pointerdown',function(e){if(S.state!=='boarding'||BOARD.result!==null)return;
   var r=BOARD.canvas.getBoundingClientRect();
   var wi=BOARD.hitWire((e.clientX-r.left)/UI_SCALE,(e.clientY-r.top)/UI_SCALE);
   if(wi>=0&&!BOARD.activate(wi,0))AU.tone(160,.08,'square',.08);AU.resume();});
-$('btnAbort').addEventListener('click',function(){if(S.state==='boarding'&&!BOARD.result)BOARD.resolve(true);});
+$('btnAbort').addEventListener('click',function(){if(S.state==='boarding'&&BOARD.result===null)BOARD.resolve(true);});
 if(window.ResizeObserver){new ResizeObserver(function(){if(S.state==='boarding')BOARD.layout();}).observe($('bCanvasWrap'));}
 
 /* ================= LOOT ================= */
@@ -1625,6 +1669,7 @@ function buildLootRow(you,foe,key,mod,fromStore){
   h+='<div class="li">уровень <b style="color:'+C.amber+'">'+mod.lvl+'</b> шанс <b style="color:'+C.dim+'">'+Math.round((mod._p||0)*100)+'%</b> целостность <b style="color:'+icol+'">'+Math.round(ic)+'%</b></div>';
   h+='<div class="ib2"><i style="background:'+icol+';transform:scaleX('+(ic/100)+')"></i></div></div>';
   h+='<div class="vs">ваша:<br><b>'+modLabel(key,ps)+' ур.'+ps.lvl+'</b></div>';
+  row.innerHTML=h;
   var act=document.createElement('div');act.className='lact';
   if(ok){
     var b1=document.createElement('button');b1.className='btn';b1.textContent='ВСТРОИТЬ';
@@ -1654,11 +1699,11 @@ function buildLootRow(you,foe,key,mod,fromStore){
   }else{
     var bd=document.createElement('span');bd.className='badge '+(dead?'dead':'dmg');
     bd.textContent=dead?'СГОРЕЛА':'ПОВРЕЖДЕНА';act.appendChild(bd);}
-  row.innerHTML=h;row.appendChild(act);
+  row.appendChild(act);
   return row;}
 function openLoot(you,foe){
   lootFoe=foe;lootYou=you;foe.stunT=999;
-  $('lootSub').textContent='корпус '+foe.name+' '+foe.cls+' тех '+foe.tech+' вскрыт';
+  $('lootSub').textContent='корпус '+foe.name+' '+foe.cls+' тех '+foe.tech+' вскрыт · выбирайте замены';
   var pct=Math.round((foe._share||0)*100);
   $('lootInfo').innerHTML='ЗАХВАЧЕНО СХЕМ: <b>'+pct+'%</b> · шанс уцелеть растёт с долей захвата и падает с уровнем модуля';
   var rows=$('lootRows');rows.innerHTML='';
@@ -1685,7 +1730,9 @@ function openLoot(you,foe){
   }else{
     srow.innerHTML=SUB_ICON.spec+'<div><div class="ln">СПЕЦСИСТЕМА</div><div class="li">модуль не установлен</div></div><div class="vs">ваши:<br><b>'+you.specs.length+'/9</b></div><span class="badge none">НЕТ</span>';}
   rows.appendChild(srow);
-  setState('loot');}
+  setState('loot');
+  AU.open();
+  addLog('Корпус '+foe.name+' вскрыт · трофеи доступны','cap');}
 $('btnLootDone').addEventListener('click',function(){
   if(!lootFoe){setState('play');return;}
   var foe=lootFoe;lootFoe=null;lootYou=null;
@@ -1714,7 +1761,7 @@ function renderStorage(){
     clr.addEventListener('click',function(){r.storage=null;AU.tone(220,.1,'square',.08);addLog(r.name+' очистил хранилище','sys');renderStorage();refreshHUD();});
     box.appendChild(clr);
   }else{
-    box.innerHTML='<div class="t">ХРАНИЛИЩЕ ПУСТО</div><div class="d">После победы в абордаже у уцелевшей схемы появится кнопка «В ХРАНИЛИЩЕ». Хранилище вмещает одну схему и позволяет отложить её до нужного момента.</div>';}
+    box.innerHTML='<div class="t">ХРАНИЛИЩЕ ПУСТО</div><div class="d">После победы в абордаже у уцелевшей схемы появится кнопка «В ХРАНИЛИЩЕ». Хранилище вмещает одну схему.</div>';}
   body.appendChild(box);
   SUBS.forEach(function(k){
     var s=r.subs[k];
@@ -1736,7 +1783,7 @@ function renderStorage(){
         renderStorage();refreshHUD();});
       row.appendChild(b);
     }else{
-      var sp=document.createElement('span');sp.className='badge none';sp.textContent=match?'':'ДРУГОЙ ТИП';
+      var sp=document.createElement('span');sp.className='badge none';sp.textContent='ДРУГОЙ ТИП';
       row.appendChild(sp);}
     body.appendChild(row);});}
 $('btnStorageDone').addEventListener('click',function(){if(S.state==='storage'){storageOwner=null;setState('play');}});
@@ -1809,16 +1856,14 @@ function renderTrade(){
     var l=document.createElement('div');l.className='xside';l.innerHTML=stTxt(p1);
     var mid=document.createElement('div');
     var b=document.createElement('button');b.className='btn mini';b.textContent='⇄';
-    var canSwap=hasSpec(p1,'storage')&&hasSpec(p2,'storage');
-    b.disabled=!canSwap;
+    b.disabled=!(hasSpec(p1,'storage')&&hasSpec(p2,'storage'));
     b.addEventListener('click',function(){
       var t=p1.storage;p1.storage=p2.storage;p2.storage=t;
       AU.swap();addLog('Обмен содержимым хранилищ','chg');renderTrade();refreshHUD();});
     mid.appendChild(b);
     var r=document.createElement('div');r.className='xside r';r.innerHTML=stTxt(p2);
     row.appendChild(l);row.appendChild(mid);row.appendChild(r);
-    sw.appendChild(row);}
-}
+    sw.appendChild(row);}}
 $('btnTradeDone').addEventListener('click',function(){if(S.state==='trade')setState('play');});
 $('btnTrade').addEventListener('click',function(){if(S.state==='play')openTrade();});
 $('btnTradePause').addEventListener('click',function(){openTrade();});
@@ -1993,7 +2038,7 @@ function renderSpecBar(){
   p1.specs.forEach(function(key,i){
     var def=SPECS[key];
     var d=document.createElement('div');d.className='spc';d.dataset.key=key;
-    var extra=key==='storage'?(p1.storage?' · занято':' · пусто'):'';
+    var extra=key==='storage'?(p1.storage?' · занято':' · пусто'):(key==='express'?' · таран 1с':'');
     d.title=def.ru+' — '+def.desc+extra+' ['+(i+1)+']';
     var h='<div class="ic" style="color:'+def.color+'">'+def.icon+'</div>';
     h+='<div class="nm">'+def.ru+'</div><div class="num">'+(i+1)+'</div><div class="cov" style="height:0%"></div>';
@@ -2009,7 +2054,8 @@ function updateSpecBar(){
     var frac=def.cd>0?clamp(cd/def.cd,0,1):0;
     var cov=el.querySelector('.cov');if(cov)cov.style.height=(frac*100)+'%';
     el.classList.toggle('off',cd>0&&key!=='eshield'&&key!=='storage');
-    el.classList.toggle('tog',(key==='eshield'&&!!p1.specToggle.eshield)||(key==='storage'&&!!p1.storage));});}
+    var active=(key==='eshield'&&!!p1.specToggle.eshield)||(key==='storage'&&!!p1.storage)||(key==='express'&&p1.specT.express>0);
+    el.classList.toggle('tog',active);});}
 function refreshHUD(){
   if(!players.length)return;
   hudCards.forEach(function(card,i){
@@ -2030,7 +2076,8 @@ function refreshHUD(){
     card.energyI.style.transform='scaleX('+clamp(r.energy/me,0,1)+')';
     card.wpn.textContent=weaponOf(r).ru+' ур.'+r.subs.weapon.lvl;
     var spTxt='СПЕЦ '+r.specs.length;
-    if(r.specToggle&&r.specToggle.eshield)spTxt+=' ЩИТ';
+    if(r.specT.express>0)spTxt+=' X'+Math.ceil(r.specT.express);
+    if(r.specToggle&&r.specToggle.eshield)spTxt+=' S';
     if(r.storage)spTxt+=' M';
     card.spec.textContent=spTxt;
     SUBS.forEach(function(k,si){var s=r.subs[k],el=card.subs[si];if(!el)return;
@@ -2087,16 +2134,19 @@ function drawOverlay(){var w=fxCanvas.width/DPR,h=fxCanvas.height/DPR;
     var bw=46;fxCtx.fillStyle='rgba(5,8,20,.8)';fxCtx.fillRect(x-bw/2,y-1,bw,5);
     var hf=clamp(r.hull/maxHull(r),0,1);
     fxCtx.fillStyle=hf>.5?C.green:(hf>.25?C.amber:C.red);fxCtx.fillRect(x-bw/2+1,y,bw-2,3);
-    if(r.pushTarget&&r.pushT>0){var need=(r.specT&&r.specT.express>0)?1:PUSH_TIME;
-      var pct=clamp(r.pushT/need,0,1);
-      fxCtx.strokeStyle=C.green;fxCtx.lineWidth=6;fxCtx.beginPath();fxCtx.arc(x,y-40,17,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);fxCtx.stroke();
-      fxCtx.font='9px "Press Start 2P",monospace';fxCtx.fillStyle=C.green;fxCtx.fillText('ВЗЛОМ '+Math.round(pct*100)+'%',x,y-66);}
+    if(r.pushTarget&&r.pushT>0){var need=pushTimeOf(r),pct=clamp(r.pushT/need,0,1);
+      fxCtx.strokeStyle='rgba(5,8,20,.85)';fxCtx.lineWidth=8;fxCtx.beginPath();fxCtx.arc(x,y-40,17,0,7);fxCtx.stroke();
+      fxCtx.strokeStyle=need<2?C.amber:C.green;fxCtx.lineWidth=6;fxCtx.beginPath();fxCtx.arc(x,y-40,17,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);fxCtx.stroke();
+      fxCtx.font='9px "Press Start 2P",monospace';fxCtx.fillStyle=need<2?C.amber:C.green;fxCtx.fillText('ВЗЛОМ '+Math.round(pct*100)+'%',x,y-66);}
     if(r.isPlayer){var warn=0;
       robots.forEach(function(o){if(!o.isPlayer&&!o.dead&&o.target===r&&o.contactT>warn)warn=o.contactT;});
       if(warn>.4){var nd=DIFFS[settings.diff].boardTime,pct2=clamp(warn/nd,0,1);
         fxCtx.strokeStyle=C.red;fxCtx.lineWidth=6;fxCtx.beginPath();fxCtx.arc(x,y-40,17,-Math.PI/2,-Math.PI/2+Math.PI*2*pct2);fxCtx.stroke();
         fxCtx.font='9px "Press Start 2P",monospace';fxCtx.fillStyle=C.red;
-        fxCtx.fillText('АБОРДАЖ '+Math.max(0,nd-warn).toFixed(1)+'с',x,y-66);}}});
+        fxCtx.fillText('АБОРДАЖ '+Math.max(0,nd-warn).toFixed(1)+'с',x,y-66);}
+      if(r.specT.express>0){
+        fxCtx.font='7px "Press Start 2P",monospace';fxCtx.fillStyle=C.amber;
+        fxCtx.fillText('ЭКСПРЕСС '+Math.ceil(r.specT.express)+'с',x,y+26);}}});
   floaters.forEach(function(f){projV.set(f.x,f.y,f.z).project(camera);if(projV.z>1)return;
     var x=(projV.x*.5+.5)*w,y=(-projV.y*.5+.5)*h,a=clamp(f.life/f.max,0,1);
     fxCtx.globalAlpha=a;fxCtx.font=f.size+'px "Press Start 2P",monospace';fxCtx.textAlign='center';
@@ -2160,7 +2210,7 @@ glCanvas.addEventListener('pointerdown',function(e){
   if(e.button===2){mouseFire=true;mouseFireOwner=cp;mouseAim=hit?{x:hit.point.x,z:hit.point.z}:null;return;}
   if(e.button!==0)return;
   if(hit&&hit.robot){moveOrder={type:'chase',robot:hit.robot,x:hit.robot.grp.position.x,z:hit.robot.grp.position.z,owner:cp};
-    toast('ТАРАН: '+hit.robot.name);AU.order();}
+    toast('ТАРАН: '+hit.robot.name+(cp.specT.express>0?' · 1 с':' · 3 с'));AU.order();}
   else if(hit){moveOrder={type:'move',x:hit.point.x,z:hit.point.z,owner:cp};AU.order();}});
 glCanvas.addEventListener('pointermove',function(e){
   if(S.state!=='play')return;
@@ -2245,7 +2295,7 @@ function updateHuman(r,dt){
     if(r.wt>.9){if(dist2(p.x,p.z,r.wx,r.wz)<.1){if(moveOrder&&moveOrder.owner===r)moveOrder=null;else rescueRobot(r);}
       r.wx=p.x;r.wz=p.z;r.wt=0;}}
   else{r.wt=0;r.wx=p.x;r.wz=p.z;}
-  var pushNeed=(r.specT&&r.specT.express>0)?1:PUSH_TIME;
+  var pushNeed=pushTimeOf(r);
   var pushing=false;
   if(cand&&r.boardCd<=0){
     var tox=cand.grp.position.x-p.x,toz=cand.grp.position.z-p.z,td=Math.hypot(tox,toz)||1;
@@ -2257,7 +2307,7 @@ function updateHuman(r,dt){
       cand.grappleT=Math.max(cand.grappleT,.25);
       if(td>1.0){cand.vel.x-=tox/td*1.6*dt;cand.vel.z-=toz/td*1.6*dt;}
       else{cand.vel.x+=tox/td*1.2*dt;cand.vel.z+=toz/td*1.2*dt;}
-      if(Math.floor(prev*2)!==Math.floor(r.pushT*2))AU.grapple(r.pushT/pushNeed);
+      if(Math.floor(prev*3)!==Math.floor(r.pushT*3))AU.grapple(r.pushT/pushNeed);
       if(r.pushT>=pushNeed){r.pushT=0;r.pushTarget=null;startBoarding(r,cand);return;}}}
   if(!pushing&&r.pushTarget){r.pushGrace-=dt;
     if(r.pushGrace<=0)r.pushT=Math.max(0,r.pushT-dt*.5);
@@ -2279,13 +2329,19 @@ function updatePrompt(){
   var pr=$('prompt');if(S.state!=='play'){pr.hidden=true;return;}
   var html=null,cls='',i;
   for(i=0;i<players.length;i++){var r=players[i];if(r.dead)continue;
-    if(r.pushTarget&&r.pushT>0){var need=(r.specT&&r.specT.express>0)?1:PUSH_TIME;
-      cls='push';html=r.name+': ЗАХВАТ '+Math.round(clamp(r.pushT/need,0,1)*100)+'%';break;}}
+    if(r.pushTarget&&r.pushT>0){var need=pushTimeOf(r);
+      cls=need<2?'fast':'push';
+      html=r.name+': ЗАХВАТ '+Math.round(clamp(r.pushT/need,0,1)*100)+'%'+(need<2?' · ЭКСПРЕСС':'');break;}}
   if(!html){for(i=0;i<players.length;i++){var q=players[i];if(q.dead)continue;
     if(q.onTunnel>=0){cls='tunnel';html='T — КАРТА ГОРОДОВ';break;}}}
   if(!html){for(i=0;i<players.length;i++){var r2=players[i];if(r2.dead)continue;
     var cand=pushCandidate(r2);
-    if(cand&&r2.boardCd<=0){cls='';html='ТОЛКАЙТЕ 3с — АБОРДАЖ · '+cand.name;break;}}}
+    if(cand&&r2.boardCd<=0){
+      var fast=r2.specT.express>0;
+      cls=fast?'fast':'';
+      html=(fast?'ЭКСПРЕСС · ТОЛКАЙТЕ 1с':'ТОЛКАЙТЕ 3с')+' — АБОРДАЖ · '+cand.name;
+      if(!fast&&hasSpec(r2,'express')&&(r2.specCd.express||0)<=0)html+=' · КЛАВИША '+(r2.specs.indexOf('express')+1)+' УСКОРИТ';
+      break;}}}
   if(!html&&moveOrder&&moveOrder.owner&&!moveOrder.owner.dead){cls='push';
     html=moveOrder.type==='chase'?('ТАРАН: '+moveOrder.robot.name):'ДВИЖЕНИЕ К ТОЧКЕ';}
   if(html){pr.hidden=false;pr.className=cls;pr.innerHTML=html;}else pr.hidden=true;}
@@ -2338,7 +2394,9 @@ function robotTick(r,dt){
   if(r.barrel)r.barrel.position.z=-r.recoil*1.2;
   r.grp.visible=r.spawnT<.3;
   var ringOp=0,ringCol=null;
-  if(r.isPlayer){if(charging){ringOp=.5;ringCol=0x39ff6b;}}
+  if(r.isPlayer){
+    if(r.specT.express>0){ringOp=.45+.25*Math.sin(S.time*10);ringCol=0xffb300;}
+    else if(charging){ringOp=.5;ringCol=0x39ff6b;}}
   else{var nearP=null;
     players.forEach(function(pl){if(pl.dead)return;var d=dist2(p.x,p.z,pl.grp.position.x,pl.grp.position.z);if(d<PUSH_RANGE&&pl.boardCd<=0)nearP=pl;});
     if(r.contactT>.4&&r.target&&r.target.isPlayer){ringOp=.5+.4*Math.sin(S.time*16);ringCol=0xff4655;}
@@ -2404,12 +2462,12 @@ function resetRun(){
   waves.forEach(function(w){w.life=0;w.m.visible=false;});
   muzzles.forEach(function(m){m.life=0;m.s.visible=false;});
   floaters.length=0;logs.forEach(function(l){l.el.remove();});logs.length=0;
-  BOARD.active=false;reticle.visible=false;marker.visible=false;moveOrder=null;mouseFire=false;
+  BOARD.active=false;BOARD.result=null;reticle.visible=false;marker.visible=false;moveOrder=null;mouseFire=false;
   S.time=0;S.score=0;S.dispScore=0;S.visited={0:1};S.visitedCount=1;S.bossDefeated=false;
   S.respawnT=6;S.dmgFlash=0;S.shake=0;S.mapCooldown=0;S.lastAutoTunnel=-1;S.deathCause='';S.mindFlash=0;
   document.body.classList.remove('charging');
   createPlayers();loadCity(0,true);S.zoomT=1.15;setLegend();
-  addLog('ОКРАИНА-0. Стартовая спецсистема: АБОРДАЖ-ЭКСПРЕСС (клавиша 1).','sys');
+  addLog('Клавиша 1 — ЭКСПРЕСС-ТАРАН: толкать врага всего 1 секунду.','sys');
   if(settings.mode==='coop')addLog('Кооператив: клавиша X — обмен схемами с напарником.','chg');}
 function beginLoad(){
   if(S.state!=='boot')return;
